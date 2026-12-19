@@ -1,0 +1,14 @@
+/* Keep OFL.txt with this file. */
+:root { --taste-gap-instrumentsans: normal; }
+.ts-title {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-weight: 520;
+  letter-spacing: var(--taste-gap-instrumentsans);
+}
+@font-face {
+  font-family: "Instrument Sans";
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("./instrument-sans.woff2") format("woff2");
+}

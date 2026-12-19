@@ -1,0 +1,196 @@
+.floor-plan {
+  overflow: hidden;
+  min-width: 0;
+}
+.floor-plan header,
+.floor-plan h2,
+.legend,
+.legend span {
+  display: flex;
+  align-items: center;
+}
+.floor-plan header {
+  gap: 20px;
+}
+.floor-plan h2 {
+  gap: 9px;
+  white-space: nowrap;
+}
+.floor-plan :where(h2) svg {
+  color: var(--muted);
+}
+.legend {
+  margin-left: auto;
+  gap: 20px;
+}
+.legend span {
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 490;
+}
+.legend i {
+  width: 13px;
+  height: 13px;
+  border-radius: 4px;
+  background: var(--room-color);
+  border: 1px solid var(--furniture);
+}
+.floor-plan .icon-button {
+  border: 1px solid var(--line);
+  width: 34px;
+  height: 34px;
+}
+.drawing {
+  display: grid;
+  place-items: center;
+  background-color: #f9fafd;
+  background-image: radial-gradient(#d9e0eb 1px, transparent 1px);
+  background-size: 17px 17px;
+  padding: 10px;
+}
+.drawing svg {
+  width: 100%;
+  overflow: visible;
+}
+.footprint {
+  filter: drop-shadow(0 7px 7px #29497115);
+}
+.plan-room,
+.legend i {
+  --room-color: #e8ecf2;
+  --furniture: #a0a9b9;
+  --label: #657087;
+  --emphasis: #d4dae5;
+}
+.plan-room.available,
+.legend .available {
+  --room-color: #d1f1e6;
+  --furniture: #65ae99;
+  --label: #145c4b;
+  --emphasis: #b0ead6;
+}
+.plan-room.booked,
+.legend .booked {
+  --room-color: #fce2db;
+  --furniture: #d98f7e;
+  --label: #8e4437;
+  --emphasis: #f8cfc4;
+}
+.table {
+  stroke: var(--furniture);
+  fill: var(--room-color);
+}
+.room-floor {
+  fill: var(--room-color);
+  transition: fill 0.15s;
+}
+.plan-room.highlighted .room-floor,
+.plan-room:not(.filtered):hover .room-floor {
+  fill: var(--emphasis);
+}
+.room-name {
+  fill: var(--label);
+  font-weight: 640;
+  font-size: 23px;
+  letter-spacing: -0.02em;
+}
+.map-hit {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.map-hit:focus-visible {
+  outline-offset: -6px;
+  outline-width: 4px;
+}
+.lock-icon {
+  color: var(--label);
+}
+.plan-room.booked .cable-slot {
+  display: none;
+}
+.screen {
+  fill: var(--label);
+  opacity: 0.55;
+}
+.walls {
+  stroke: #65748a;
+}
+.doors,
+.fixtures {
+  stroke: #93a1b2;
+}
+.windows {
+  fill: #edf5fc;
+  stroke: #98a9ba;
+}
+.bench {
+  fill: #e8edf4;
+  stroke: #a6b3c3;
+}
+.corridor-text {
+  fill: #596a81;
+  font-weight: 520;
+}
+.wide .legend {
+  margin: 12px 0 20px;
+}
+.wide .drawing {
+  border: 1px solid var(--soft-line);
+  border-radius: 10px;
+  overflow: auto;
+}
+.wide .drawing svg {
+  max-height: 69vh;
+}
+@media (max-width: 1190px) and (min-width: 871px) {
+  .drawing {
+    min-height: 389px;
+    padding: 0;
+  }
+  .floor-plan header {
+    gap: 12px;
+  }
+  .legend {
+    gap: 13px;
+  }
+  .legend span {
+    gap: 5px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 625px) {
+  .floor-plan > header {
+    padding-block: 14px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 13px;
+  }
+  .legend {
+    gap: 14px;
+    width: 100%;
+    order: 3;
+    margin: 0;
+  }
+  .legend span {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .drawing {
+    padding: 0;
+  }
+  .room-name {
+    font-size: 28px;
+  }
+  .wide .drawing {
+    display: block;
+  }
+  .wide .drawing svg {
+    width: 680px;
+    max-height: none;
+  }
+  .wide .legend {
+    flex-wrap: wrap;
+  }
+}

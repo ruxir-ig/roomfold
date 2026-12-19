@@ -1,9 +1,9 @@
 import { createServer } from "node:http";
-import express from "express";
 import { MongoClient } from "mongodb";
 import { officeClock } from "../shared/schedule.ts";
 import { createApp } from "./app.ts";
 import { bookingStore } from "./bookings.ts";
+import { serveClient } from "./client.ts";
 
 const host = process.env.HOST ?? "127.0.0.1";
 const port = Number(process.env.PORT ?? 4080);
@@ -27,14 +27,7 @@ async function start() {
     const vite = await createVite({ server: { middlewareMode: true, hmr: { server } } });
     app.use(vite.middlewares);
   } else {
-    app.use((_req, res, next) => {
-      res.set(
-        "Content-Security-Policy",
-        "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
-      );
-      next();
-    });
-    app.use(express.static("dist"));
+    serveClient(app);
   }
 
   server.listen(port, host, () => console.log(`Roomfold is listening on http://${host}:${port}`));

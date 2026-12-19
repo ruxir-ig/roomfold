@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <title>Roomfold</title>
+  <path d="M2 9.4c0-1 .6-1.9 1.5-2.3L14 2v30L2 38z" fill="#2e56d7"/>
+  <path d="m14 2 12 6v30l-12-6z" fill="#7599ff"/>
+  <path d="M26 8 38 2v28.6c0 1-.6 1.9-1.5 2.3L26 38z" fill="#214ce0"/>
+  <path d="m26 8-12 9V2z" fill="#a5bcff"/>
+</svg>

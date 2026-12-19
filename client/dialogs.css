@@ -1,0 +1,232 @@
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  color: var(--ink);
+  width: min(490px, calc(100% - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 34px);
+  overscroll-behavior: contain;
+  padding: 24px;
+  border-radius: 19px;
+  border: 1px solid #e2e7ef;
+  box-shadow: 0 28px 100px #111f3940;
+}
+dialog::backdrop {
+  background: #12203955;
+  backdrop-filter: blur(3px);
+}
+dialog.wide {
+  width: min(1150px, calc(100% - 32px));
+}
+.dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: -3px -5px 20px 0;
+}
+.dialog-head h2 {
+  font-size: 24px;
+  font-weight: 620;
+  letter-spacing: -0.03em;
+}
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+.dialog-actions > .text-button {
+  margin-right: auto;
+}
+.form-field {
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 580;
+}
+.form-field + .form-field {
+  margin-top: 16px;
+}
+.form-field input,
+.form-field select {
+  width: 100%;
+  background: white;
+  border: 1px solid #cbd4e1;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: 460;
+  min-height: 46px;
+  padding: 0 12px;
+}
+.form-field input::placeholder {
+  color: #737f91;
+}
+.amenities-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 9px 0 20px;
+}
+.dialog-fields {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 10px;
+}
+.dialog-fields .select-field {
+  --left: 13px;
+  border: 1px solid var(--line);
+}
+.dialog-fields .select-field > span {
+  top: 9px;
+  font-size: 12px;
+}
+.dialog-fields .select-field select {
+  font-size: 15px;
+  height: 66px;
+  padding: 28px 32px 9px var(--left);
+}
+.dialog-fields .field-icon {
+  display: none;
+}
+.dialog-fields .field-chevron {
+  right: 11px;
+}
+.availability {
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.availability .available,
+.conflict > p:where(:first-child) {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.availability .available {
+  color: #07674a;
+}
+.availability .warning,
+.conflict {
+  color: #904318;
+}
+.conflict {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+}
+.error-text {
+  color: #982a23;
+  font-size: 14px;
+  margin-top: 10px;
+}
+.filter-options {
+  margin-top: 12px;
+}
+.filter-options label {
+  display: flex;
+  gap: 12px;
+  cursor: pointer;
+  padding: 14px 0;
+  align-items: center;
+}
+.filter-options label + label {
+  border-top: 1px solid var(--soft-line);
+}
+.filter-options input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue);
+}
+.guide h3 {
+  margin: 18px 0 5px;
+  font-size: 16px;
+}
+.guide p,
+.cancel-description p {
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.cancel-description strong {
+  overflow-wrap: anywhere;
+}
+.cancel-description p:last-child {
+  margin-top: 18px;
+}
+.toast {
+  display: flex;
+  z-index: 3;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 30px);
+  background: #172338;
+  color: white;
+  font-size: 15px;
+  font-weight: 480;
+  padding: 10px 11px 10px 20px;
+  border-radius: 13px;
+  box-shadow: 0 10px 35px #17233840;
+}
+.toast > svg {
+  color: #89f1c9;
+}
+.toast a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.toast .icon-button {
+  color: white;
+}
+.toast .icon-button:hover {
+  background: #34445a;
+}
+@media (max-width: 540px) {
+  dialog {
+    padding: 18px;
+  }
+  .dialog-fields {
+    gap: 8px;
+  }
+  .dialog-fields .select-field {
+    --left: 10px;
+  }
+  .dialog-fields .field-chevron {
+    right: 6px;
+  }
+  .dialog-fields .select-field select {
+    font-size: 14px;
+    padding-right: 21px;
+  }
+  .dialog-actions {
+    gap: 8px;
+  }
+  .dialog-actions button {
+    font-size: 14px;
+    padding-inline: 12px;
+  }
+  .dialog-head h2 {
+    font-size: 22px;
+  }
+  .toast {
+    padding: 10px 12px;
+    gap: 8px;
+    bottom: 14px;
+    font-size: 13px;
+  }
+  .toast .icon-button {
+    flex-shrink: 0;
+    width: 28px;
+  }
+}
