@@ -4,7 +4,7 @@ import { officeClock } from "../shared/schedule.ts";
 import { testDatabase } from "./database.ts";
 
 // Fix the clock only for the test process. Production always uses the server time.
-const now = () => new Date("2026-12-21T04:47:00Z");
+const now = () => new Date("2026-12-19T04:47:00Z");
 const { db, store, dispose } = await testDatabase();
 await store.seed(officeClock(now()));
 const app = createApp({ store, now, ping: () => db.command({ ping: 1 }) });

@@ -1,12 +1,12 @@
 import { CalendarCheck, CheckCircle2, CircleHelp, Map as MapIcon, MapPin, X } from "lucide-react";
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import type { Booking, Search } from "../shared/office.ts";
+import type { Booking } from "../shared/office.ts";
 import { rooms } from "../shared/office.ts";
 import { BookingDialog, type Selection } from "./BookingDialog.tsx";
 import { Bookings } from "./Bookings.tsx";
 import { Dialog } from "./controls.tsx";
-import { Finder } from "./Finder.tsx";
+import { Finder, type FinderState } from "./Finder.tsx";
 import { dateLabel, timeLabel } from "./format.ts";
 import "./styles.css";
 
@@ -42,7 +42,7 @@ function Guide({ close }: { close: () => void }) {
 
 function App() {
   const [mine, setMine] = useState(window.location.hash === "#bookings");
-  const [search, setSearch] = useState<Search>();
+  const [filters, setFilters] = useState<FinderState>({ required: [], showMap: false });
   const [selection, setSelection] = useState<Selection>();
   const [help, setHelp] = useState(false);
   const [notice, setNotice] = useState("");
@@ -79,7 +79,7 @@ function App() {
   function saved(booking: Booking) {
     const room = rooms.find((item) => item.id === booking.roomId);
     const { date, start, duration, people } = booking;
-    if (!mine) setSearch({ date, start, duration, people });
+    if (!mine) setFilters({ ...filters, selected: { date, start, duration, people } });
     update(
       `${room?.name} ${selection?.original ? "updated" : "booked"} · ${dateLabel(date)}, ${timeLabel(start)}`,
     );
@@ -125,7 +125,7 @@ function App() {
             onCancelled={() => update("Booking cancelled. The room is available again.")}
           />
         ) : (
-          <Finder change={change} selected={search} onSearch={setSearch} onBook={setSelection} />
+          <Finder change={change} filters={filters} onChange={setFilters} onBook={setSelection} />
         )}
       </main>
       {selection && (

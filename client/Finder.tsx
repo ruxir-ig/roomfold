@@ -80,19 +80,27 @@ function AmenitiesFilter({
   );
 }
 
+export interface FinderState {
+  selected?: Search;
+  required: Amenity[];
+  showMap: boolean;
+}
+
 interface FinderProps {
   change: number;
-  selected?: Search;
-  onSearch: (next?: Search) => void;
+  filters: FinderState;
+  onChange: (next: FinderState) => void;
   onBook: (selection: Selection) => void;
 }
 
-export function Finder({ change, selected, onSearch, onBook }: FinderProps) {
+export function Finder({ change, filters, onChange, onBook }: FinderProps) {
+  const { selected, required, showMap } = filters;
+  function onSearch(next: Search) {
+    onChange({ ...filters, selected: next });
+  }
   const { data, error, refresh } = useSchedule(selected?.date, change);
-  const [required, setRequired] = useState<Amenity[]>([]);
   const [highlighted, highlight] = useState<string>();
   const [filterOpen, setFilterOpen] = useState(false);
-  const [showMap, setShowMap] = useState(false);
   const [showBooked, setShowBooked] = useState(false);
   const clock = officeClock(data ? new Date(data.now) : new Date());
   const search = selected ?? defaultSearch(clock);
@@ -113,8 +121,7 @@ export function Finder({ change, selected, onSearch, onBook }: FinderProps) {
   }
 
   function reset() {
-    setRequired([]);
-    onSearch();
+    onChange({ required: [], showMap });
     refresh();
   }
 
@@ -185,7 +192,7 @@ export function Finder({ change, selected, onSearch, onBook }: FinderProps) {
         <AmenitiesFilter
           selected={required}
           onApply={(items) => {
-            setRequired(items);
+            onChange({ ...filters, required: items });
             setFilterOpen(false);
           }}
         />
@@ -202,11 +209,19 @@ export function Finder({ change, selected, onSearch, onBook }: FinderProps) {
       ) : (
         <>
           <div className="view-switch">
-            <button type="button" aria-pressed={!showMap} onClick={() => setShowMap(false)}>
+            <button
+              type="button"
+              aria-pressed={!showMap}
+              onClick={() => onChange({ ...filters, showMap: false })}
+            >
               <List size={17} />
               List
             </button>
-            <button type="button" aria-pressed={showMap} onClick={() => setShowMap(true)}>
+            <button
+              type="button"
+              aria-pressed={showMap}
+              onClick={() => onChange({ ...filters, showMap: true })}
+            >
               <MapIcon size={17} />
               Map
             </button>

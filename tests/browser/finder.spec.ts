@@ -11,7 +11,7 @@ async function checkAccessibility(page: Page) {
 test("room filters, accessible names and keyboard focus match the floor plan", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "4 rooms available" })).toBeVisible();
-  await expect(page.getByLabel("Date", { exact: true })).toHaveValue("2026-12-21");
+  await expect(page.getByLabel("Date", { exact: true })).toHaveValue("2026-12-19");
   await expect(page.getByLabel("Start time")).toHaveValue("630");
   await checkAccessibility(page);
   await page.getByLabel("Group size").selectOption("6");
@@ -103,4 +103,22 @@ test("on a narrow phone the list, map and long meeting title stay inside the vie
   await expect(page.getByRole("article")).toBeVisible();
   await noOverflow();
   await checkAccessibility(page);
+});
+
+test("returning from My bookings keeps the phone map and equipment filters", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Amenities" }).click();
+  await page.getByLabel("Whiteboard").check();
+  await page.getByRole("button", { name: "Apply filters" }).click();
+  await page.getByRole("button", { name: "Map", exact: true }).click();
+  await page.getByRole("navigation").getByText("My bookings").click();
+  await expect(page.getByText("No upcoming bookings")).toBeVisible();
+  await page.getByRole("navigation").getByText("Room finder").click();
+  await expect(page.getByRole("button", { name: "Map", exact: true })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(page.getByRole("button", { name: "Fern, 2 seats, outside filters" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Cedar, 4 seats, available" })).toBeEnabled();
 });

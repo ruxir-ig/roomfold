@@ -28,5 +28,6 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npx playwright install --with-deps --only-shell chromium firefox
       - run: npm run check
+      - run: npm run test:e2e -- --browser=firefox

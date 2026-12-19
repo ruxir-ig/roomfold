@@ -118,6 +118,11 @@ dialog.wide {
   justify-items: start;
   gap: 6px;
 }
+.session-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 6px;
+}
 .error-text {
   color: #982a23;
   font-size: 14px;

@@ -60,7 +60,11 @@ export function BookingDialog({
       const saved = await saveBooking({ date, start, duration, people, roomId, title }, original);
       onSaved(saved);
     } catch (reason) {
-      setError(errorMessage(reason));
+      setError(
+        reason instanceof RequestError
+          ? errorMessage(reason)
+          : "Couldn’t confirm the save. Check My bookings before trying again.",
+      );
       if (
         reason instanceof RequestError &&
         ["STALE", "NOT_FOUND", "STARTED"].includes(reason.code)
@@ -155,6 +159,9 @@ export function BookingDialog({
             )}
           </div>
         </fieldset>
+        {!original && (
+          <p className="session-note">You can manage this booking only in this browser.</p>
+        )}
         {error && (
           <p role="alert" className="error-text">
             {error}
