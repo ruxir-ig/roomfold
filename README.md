@@ -1,6 +1,6 @@
 # Roomfold
 
-[![Checks](https://github.com/ruxir-ig/roomfold/actions/workflows/checks.yml/badge.svg)](https://github.com/ruxir-ig/roomfold/actions/workflows/checks.yml)
+[![Checks](https://github.com/ruxir-ig/roomfold/actions/workflows/checks.yml/badge.svg)](https://github.com/ruxir-ig/roomfold/actions/workflows/checks.yml) [![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/ruxir-ig/roomfold?utm_source=readme&utm_medium=badge)
 
 Find and reserve a meeting room on a shared office floor. Roomfold checks whether the room fits the group **for the entire meeting**. If two people choose overlapping times in the same room, MongoDB accepts one reservation and the other person can move their draft to the next opening.
 
@@ -32,6 +32,10 @@ Run `docker compose stop` to stop the services. The named volume keeps your data
 4. Change the room or time with **Edit**. Use **Cancel** and confirm to free the slot.
 
 To try a race, open the same free slot in a regular window and a private window. Keep both forms open and submit one first. The second browser either sees the refreshed schedule or receives a conflict when it submits. Only the winning browser can see the saved title or edit the meeting.
+
+## Architecture
+
+[![Architecture diagram of ruxir-ig/roomfold](https://gitdiagram.com/ruxir-ig/roomfold/diagram.png)](https://gitdiagram.com/ruxir-ig/roomfold?utm_source=readme&utm_medium=picture)
 
 ## How it works
 
