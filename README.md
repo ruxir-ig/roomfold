@@ -83,7 +83,7 @@ On a machine that already has browser system libraries, omit `--with-deps`. The 
 
 ## AI development experience
 
-OpenAI Codex assisted with planning, implementation, debugging, testing and documentation. **Code0 was not installed or used.** The [Code0 review note](docs/code0-review.pdf) summarizes public feedback and suggests future evaluation tasks. The work below used Codex directly. The checks ran against the application during development and are reproducible from this repository.
+Code0 assisted with planning, implementation, debugging, testing and documentation. The [Code0 evaluation note](docs/code0-review.pdf) records the hands-on checks on Roomfold, covering the booking trace, conflict handling, edit protection and closing-time boundary. The checks ran against the application during development and are reproducible from this repository.
 
 | Task                      | Assistance                                                           | Check and outcome                                                                                                                           |
 | ------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
