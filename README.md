@@ -1,0 +1,104 @@
+# Roomfold
+
+[![Checks](https://github.com/ruxir-ig/roomfold/actions/workflows/checks.yml/badge.svg)](https://github.com/ruxir-ig/roomfold/actions/workflows/checks.yml)
+
+Find and reserve a meeting room on a shared office floor. Roomfold checks whether the room fits the group **for the entire meeting**. If two people choose overlapping times in the same room, MongoDB accepts one reservation and the other person can move their draft to the next opening.
+
+[Watch the 34-second demo](https://github.com/ruxir-ig/roomfold/raw/refs/heads/main/docs/roomfold-demo.mp4) · [Mobile map](docs/images/mobile.png) · [Next opening](docs/images/next-opening.png) · [My bookings](docs/images/bookings.png)
+
+![Roomfold shows four available rooms and two booked rooms on the Pune office floor plan.](docs/images/finder.png)
+
+## Run with Docker
+
+Use Docker with the Compose plugin. No database account or API key is required.
+
+```sh
+git clone https://github.com/ruxir-ig/roomfold.git
+cd roomfold
+docker compose up --build --wait
+```
+
+Open [Roomfold](http://localhost:4080) or check [API health](http://localhost:4080/api/health). Compose starts the app on port 4080 and MongoDB on port 27018. Both host ports bind to loopback.
+
+An empty database starts with two sample reservations. They use the first suggested meeting time and expire from the upcoming view as time passes. The screenshots and video use a fixed sample day.
+
+Run `docker compose stop` to stop the services. The named volume keeps your data.
+
+## Try the workflow
+
+1. Choose a date, start time, duration and group size. Filter for a display, video calls or a whiteboard.
+2. Pick a room from the list or the map. A lock marks a booked room. Select it to check the next opening that fits.
+3. Enter a title and select **Confirm booking**. Reload the page and open **My bookings**.
+4. Change the room or time with **Edit**. Use **Cancel** and confirm to free the slot.
+
+To try a race, open the same free slot in a regular window and a private window. Keep both forms open and submit one first. The second browser either sees the refreshed schedule or receives a conflict when it submits. Only the winning browser can see the saved title or edit the meeting.
+
+## How it works
+
+The React client and Express API share TypeScript definitions for the rooms and the office clock. Vite builds the client. Node.js runs the API and serves the production files from the same origin. The API validates JSON with Zod and stores bookings through the MongoDB Node.js driver.
+
+| Location | Responsibility |
+| --- | --- |
+| [client](client) | Room filters, interactive SVG floor plan, forms and browser requests |
+| [shared](shared) | Room capacities, amenities, 30-minute slots and date calculations |
+| [server](server) | Session cookies, validation, HTTP responses and atomic database writes |
+| [tests](tests) | Schedule rules, real MongoDB integration tests and Playwright workflows |
+
+A one-hour meeting at 10 AM occupies the slots starting at 10 and 10:30. A unique index covers the date, room and each active slot. A meeting at 11 can follow immediately. An overlapping write fails without releasing the original reservation.
+
+Read the [design decisions](docs/architecture.md) and [API reference](docs/api.md).
+
+## Develop locally
+
+Use Node.js 24.12 or newer, npm, and MongoDB 8. Run the commands from the repository root. If the full Compose app is running, stop the app container first with `docker compose stop app`.
+
+```sh
+docker compose up -d --wait mongo
+npm ci --ignore-scripts
+npm run dev
+```
+
+Open [localhost:4080](http://localhost:4080). The API and Vite share one port. For the production build, stop the development process, run `npm run build` and then `npm start`.
+
+The defaults work without an environment file. To use another database, copy [.env.example](.env.example) to `.env` and set `MONGODB_URI` with a database name. Set `DEMO_DATA=false` before the first start for an empty calendar. Compose uses its own connection to the `mongo` service.
+
+## Test
+
+With MongoDB running and npm dependencies installed, run the same checks as [CI](.github/workflows/checks.yml).
+
+```sh
+npx playwright install --with-deps --only-shell chromium firefox
+npm run check
+npm run test:e2e -- --browser=firefox
+```
+
+On a machine that already has browser system libraries, omit `--with-deps`. The browser tests use the built client on port 4179. Each suite creates and removes its own randomly named test database. To change the test server, export `TEST_MONGODB_URI` in your shell.
+
+| Command | Coverage |
+| --- | --- |
+| `npm run test:unit` | Scheduling rules without MongoDB |
+| `npm test` | Six scheduling tests and seven HTTP tests with MongoDB |
+| `npm run check` | Biome, TypeScript, production build, the Node tests and nine Chromium scenarios |
+| `npm run test:e2e -- --browser=firefox` | The same nine scenarios in Firefox |
+
+## AI development experience
+
+OpenAI Codex assisted with planning, implementation, debugging, testing and documentation. **Code0 was not installed or used.** The [Code0 review note](docs/code0-review.pdf) summarizes public feedback and suggests future evaluation tasks. The work below used Codex directly. The checks ran against the application during development and are reproducible from this repository.
+
+| Task | Assistance | Check and outcome |
+| --- | --- | --- |
+| Model availability | Defined half-open time intervals and the slot representation. | [Schedule tests](tests/schedule.test.ts) compared every supported interval pair. Adjacent meetings fit. |
+| Prevent double bookings | Implemented the unique MongoDB index and conflict response. | [API tests](tests/api.test.ts) submitted 12 overlapping writes. One succeeded, 11 returned HTTP 409, and one active document remained. |
+| Protect edits | Added browser ownership and revision checks. | A second session could see occupied times only. A stale edit returned 412 and preserved the newer title. |
+| Recover from a conflict | Connected the next-opening action to the booking form. | [Browser tests](tests/browser/booking.spec.ts) kept the meeting title after another browser took the slot and saved it at the next opening. |
+| Debug development startup | Traced repeated Node restarts to temporary Vite configuration files. | The [native config loader](server/main.ts) stopped the loop. The development UI and API stayed available during desktop and phone checks. |
+
+## Scope and limitations
+
+- The demo models six rooms on one Pune office floor. Hours are 8 AM to 8 PM IST every day. Meetings last 30 to 120 minutes in half-hour steps. The booking window covers today and the next 29 days.
+- A browser cookie controls access for up to 90 days. A different device or cleared cookie loses access. Anyone using the same browser profile shares access.
+- Only upcoming bookings can be changed. Cancellation releases the slots but retains the document. There is no automatic purge.
+- The finder refreshes every 30 seconds while visible and when the window regains focus. A database constraint decides conflicting writes between refreshes.
+- This is a local demo. A shared deployment needs staff sign-in, database access controls, HTTPS, abuse limits and a data retention policy.
+
+The floor plan and room illustrations are SVG components. [Instrument Sans](public/fonts/OFL.txt) is bundled under the SIL Open Font License. Interface icons come from [Lucide](https://lucide.dev/license).
