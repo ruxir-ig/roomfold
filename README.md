@@ -83,15 +83,15 @@ On a machine that already has browser system libraries, omit `--with-deps`. The 
 
 ## AI development experience
 
-Code0 assisted with planning, implementation, debugging, testing and documentation. The [Code0 evaluation note](docs/code0-review.pdf) records the hands-on checks on Roomfold, covering the booking trace, conflict handling, edit protection and closing-time boundary. The checks ran against the application during development and are reproducible from this repository.
+Code0 suggested the design and implementation changes below and ran the development checks. My own verification was a review of the code and tests, plus confirming with my agent that the local suite and CI were green. The [Code0 evaluation note](docs/code0-review.pdf) records the hands-on checks on Roomfold.
 
-| Task                      | Assistance                                                           | Check and outcome                                                                                                                           |
-| ------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Model availability        | Defined half-open time intervals and the slot representation.        | [Schedule tests](tests/schedule.test.ts) compared every supported interval pair. Adjacent meetings fit.                                     |
-| Prevent double bookings   | Implemented the unique MongoDB index and conflict response.          | [API tests](tests/api.test.ts) submitted 12 overlapping writes. One succeeded, 11 returned HTTP 409, and one active document remained.      |
-| Protect edits             | Added browser ownership and revision checks.                         | A second session could see occupied times only. A stale edit returned 412 and preserved the newer title.                                    |
-| Recover from a conflict   | Connected the next-opening action to the booking form.               | [Browser tests](tests/browser/booking.spec.ts) kept the meeting title after another browser took the slot and saved it at the next opening. |
-| Debug development startup | Traced repeated Node restarts to temporary Vite configuration files. | The [native config loader](server/main.ts) stopped the loop. The development UI and API stayed available during desktop and phone checks.   |
+| Task                      | Code0 suggested or ran                                                                          | What I verified                                                                                                                        |
+| ------------------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Model availability        | Defined half-open time intervals and the slot representation; added the schedule tests.         | Reviewed [the schedule rules](shared/schedule.ts) and [their tests](tests/schedule.test.ts).                                           |
+| Prevent double bookings   | Implemented the unique MongoDB index and conflict response; ran the 12-request API test.        | Reviewed [the slot index](server/bookings.ts) and [the API test](tests/api.test.ts), then confirmed the local suite and CI were green. |
+| Protect edits             | Added browser ownership and revision checks; exercised a stale edit.                            | Reviewed the revision check in [the API](server/app.ts) and the matching API test, then confirmed the suite stayed green.              |
+| Recover from a conflict   | Connected the next-opening action to the booking form; ran the Playwright scenario.             | Reviewed [the form](client/BookingDialog.tsx) and [the browser test](tests/browser/booking.spec.ts), then confirmed CI was green.      |
+| Debug development startup | Traced repeated Node restarts to temporary Vite configuration files; changed the config loader. | Reviewed [the native config loader](server/main.ts) and confirmed the local check and CI passed.                                       |
 
 ## Scope and limitations
 
