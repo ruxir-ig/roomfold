@@ -1,0 +1,42 @@
+{
+  "name": "roomfold",
+  "version": "1.0.0",
+  "description": "Find and book meeting rooms on a shared office floor plan.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env server/main.ts --dev",
+    "start": "node --env-file-if-exists=.env server/main.ts",
+    "build": "tsc --noEmit && vite build",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "node --test tests/*.test.ts",
+    "test:unit": "node --test tests/schedule.test.ts",
+    "test:e2e": "playwright test",
+    "check": "npm run lint && npm run build && npm test && npm run test:e2e"
+  },
+  "dependencies": {
+    "cookie": "2.0.2",
+    "express": "5.3.0",
+    "mongodb": "7.10.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.11",
+    "@playwright/test": "1.66.1",
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "lucide-react": "1.94.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.4"
+  }
+}

@@ -1,0 +1,38 @@
+services:
+  mongo:
+    image: mongo:8.0
+    ports:
+      - "127.0.0.1:27018:27017"
+    volumes:
+      - roomfold-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok || quit(1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:4080:4080"
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/roomfold
+      HOST: 0.0.0.0
+      DEMO_DATA: ${DEMO_DATA:-true}
+    depends_on:
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:4080/api/health').then(r => process.exit(r.ok ? 0 : 1))",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  roomfold-data:
