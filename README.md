@@ -13,7 +13,7 @@ Find and reserve a meeting room on a shared office floor. Roomfold checks whethe
 Use Docker with the Compose plugin. No database account or API key is required.
 
 ```sh
-git clone https://github.com/ruxir-ig/roomfold.git
+git clone https://github.com/ruxir-ig/roomfold.git --depth=1
 cd roomfold
 docker compose up --build --wait
 ```
