@@ -24,7 +24,10 @@ async function start() {
   const server = createServer(app);
   if (process.argv.includes("--dev")) {
     const { createServer: createVite } = await import("vite");
-    const vite = await createVite({ server: { middlewareMode: true, hmr: { server } } });
+    const vite = await createVite({
+      configLoader: "native",
+      server: { middlewareMode: true, hmr: { server } },
+    });
     app.use(vite.middlewares);
   } else {
     serveClient(app);
